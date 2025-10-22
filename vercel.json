@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm run prisma:deploy && next build",
+  "buildCommand": "npx prisma db push && next build",
   "installCommand": "npm install",
   "env": {
     "NEXTAUTH_URL": "https://YOUR_DOMAIN_HERE"
