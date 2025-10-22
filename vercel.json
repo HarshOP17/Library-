@@ -1,0 +1,7 @@
+{
+  "buildCommand": "npm run prisma:deploy && next build",
+  "installCommand": "npm install",
+  "env": {
+    "NEXTAUTH_URL": "https://YOUR_DOMAIN_HERE"
+  }
+}

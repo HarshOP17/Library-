@@ -1,3 +1,19 @@
+# Deploying to Vercel (Postgres + Prisma)
+
+- **Create Neon Postgres**: copy `DATABASE_URL` (with SSL).
+- **Vercel Project → Environment Variables**:
+  - `DATABASE_URL` = Neon Postgres URL
+  - `NEXTAUTH_SECRET` = strong random string
+  - `NEXTAUTH_URL` = your Vercel URL (e.g., https://your-app.vercel.app)
+  - `SEED_TOKEN` = one-time secret to protect seed endpoint
+- **Deploy**: Vercel will run Prisma generate and `prisma migrate deploy` (configured in `vercel.json`).
+- **Seed once** after deploy:
+  ```bash
+  curl -X POST https://YOUR_DOMAIN.vercel.app/api/admin/seed \
+    -H "x-seed-token: YOUR_TOKEN"
+  ```
+  Then rotate/remove `SEED_TOKEN` and optionally delete `src/app/api/admin/seed/route.ts`.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
